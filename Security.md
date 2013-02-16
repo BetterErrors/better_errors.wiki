@@ -1,0 +1,1 @@
+Currently, you get the default page if you are not accessing from localhost. There is a workaround (read: a way to blow it wide open) out there on a gist, but if you sit tight there should be a Pull Request that gives you a more specific IP whitelist.
