@@ -1,3 +1,36 @@
-Welcome to the better_errors wiki!
+## Security
 
-TODO: [[Security]]
+Currently, you get the default page if you are not accessing from localhost. There is a workaround (read: a way to blow it wide open) out there on a gist, but if you sit tight there should be a Pull Request that gives you a more specific IP whitelist.
+
+## View last error
+
+Better Errors saves the most recent error page displayed at `/__better_errors`.
+
+This can be handy if you aren't able to see the error page served up when the exception occurred, eg. if the errored request was an AJAX or curl request.
+
+## Adjusting the project base path for the editor link
+
+If your Rails app is running from a shared folder in a VM, the path to your source files from Rails' perspective could be different to the path seen by your editor.
+
+You can adjust the path used to generate open-in-editor links by putting this snippet of code in an initializer:
+
+```ruby
+if defined? BetterErrors
+  BetterErrors.editor = proc { |full_path, line|
+    full_path = full_path.sub(Rails.root.to_s, your_local_path)
+    "my-editor://open?url=file://#{full_path}&line=#{line}"
+  }
+end
+```
+
+If you're working on a project with other developers, your base path may be not be the same as the other developers'.
+
+You can use an environment variable to work around this by replacing `your_local_path` in the snippet above with `ENV["BETTER_ERRORS_PROJECT_PATH"]` and starting your Rails server like this:
+
+```shell
+$ BETTER_ERRORS_PROJECT_PATH=/path/to/your/app rails server
+```
+
+## Opening files in RubyMine
+
+Users of RubyMine on OS X can follow the instructions provided at http://devnet.jetbrains.com/message/5477503 to configure Better Errors to open files in RubyMine.
