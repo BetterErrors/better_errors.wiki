@@ -43,7 +43,7 @@ Users of iTerm and vim (cli version) on OS X can follow the instructions provide
 
 To open the files when using Vagrant use the [vagrant-host-path](https://github.com/MOZGIII/vagrant-host-path) gem.
 
-The complete example for will look like this:
+The complete example will look like this:
 ```ruby
 if defined? BetterErrors
   # Opening files
