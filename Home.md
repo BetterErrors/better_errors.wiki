@@ -38,3 +38,22 @@ Users of RubyMine on OS X can follow the instructions provided at http://devnet.
 ## Opening files in iTerm+vim
 
 Users of iTerm and vim (cli version) on OS X can follow the instructions provided at https://github.com/phallstrom/urlscheme_vim_in_iterm to configure Better Errors to open files in a new iTerm session using vim.
+
+## Better Errors with Vagrant
+
+To open the files when using Vagrant use the [vagrant-host-path](https://github.com/MOZGIII/vagrant-host-path) gem.
+
+The complete example for will look like this:
+```ruby
+if defined? BetterErrors
+  # Opening files
+  BetterErrors.editor = proc { |full_path, line|
+    full_path = full_path.sub(Rails.root.to_s, ENV['VAGRANT_HOST_PATH'])
+    "my-editor://open?url=file://#{full_path}&line=#{line}"
+  }
+
+  # Allowing host
+  host = ENV["SSH_CLIENT"].match(/\A([^\s]*)/)[1]
+  BetterErrors::Middleware.allow_ip! host if [:development, :testing].member?(Rails.env) && host
+end
+```
