@@ -35,6 +35,14 @@ $ BETTER_ERRORS_PROJECT_PATH=/path/to/your/app rails server
 
 Users of RubyMine on OS X can follow the instructions provided at http://devnet.jetbrains.com/message/5477503 to configure Better Errors to open files in RubyMine.
 
+```ruby
+if defined? BetterErrors
+  BetterErrors.editor = proc { |full_path, line|
+    "x-mine://open?file=#{full_path}&line=#{line}"
+  }
+end
+```
+
 ## Opening files in iTerm+vim
 
 Users of iTerm and vim (cli version) on OS X can follow the instructions provided at https://github.com/phallstrom/urlscheme_vim_in_iterm to configure Better Errors to open files in a new iTerm session using vim.
