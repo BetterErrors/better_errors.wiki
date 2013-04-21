@@ -33,7 +33,14 @@ $ BETTER_ERRORS_PROJECT_PATH=/path/to/your/app rails server
 
 ## Opening files in RubyMine
 
-Users of RubyMine on OS X can follow the instructions provided at http://devnet.jetbrains.com/message/5477503 to configure Better Errors to open files in RubyMine.
+RubyMine on OS X:  
+1. Grab the Zip file attached to the post [here](http://devnet.jetbrains.com/message/5477503)  
+2. Place the app from the zip file on your machine  
+3. In RubyMine go to Tools -> Create Command-line Launcher; Name: RubyMine Url Handler; Path: /path/to/where/you/put/script/from/zip/file  
+4. In development.rb put `BetterErrors.editor='rubymine://open?url=file://%{file}&line=%{line}'`  
+
+_Note: only confirmed with RubyMine 5.4_  
+Additional information can be found in [this thread](http://devnet.jetbrains.com/message/5477503) out on Jetbrains message boards   
 
 ```ruby
 if defined? BetterErrors
