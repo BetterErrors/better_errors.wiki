@@ -54,6 +54,11 @@ end
 
 Users of iTerm and vim (cli version) on OS X can follow the instructions provided at https://github.com/phallstrom/urlscheme_vim_in_iterm to configure Better Errors to open files in a new iTerm session using vim.
 
+## Opening files in emacs via firefox
+
+You need to register the emacs:// protocol in firefox. Also, ffox will pass a lot of junk to the command, here's a suggestion for your bin/ folder: https://gist.github.com/nofxx/6987409
+
+
 ## Better Errors with Vagrant
 
 To open the files when using Vagrant use the [vagrant-host-path](https://github.com/MOZGIII/vagrant-host-path) gem.
