@@ -58,6 +58,19 @@ Users of iTerm and vim (cli version) on OS X can follow the instructions provide
 
 You need to register the emacs:// protocol in firefox. Also, ffox will pass a lot of junk to the command, here's a suggestion for your bin/ folder: https://gist.github.com/nofxx/6987409
 
+## Opening files in sublimetext
+
+Install a sublimetext handler: https://github.com/dhoulb/subl
+
+Set this in .bashrc:
+
+```export EDITOR=subl```
+
+If you use Pow and it doesn't detect that, just add the same line to .powconfig
+
+You can also set this per project, in initializer (```config/initializers/better_config.rb```):
+
+```BetterErrors.editor = :sublime if defined? BetterErrors```
 
 ## Better Errors with Vagrant
 
