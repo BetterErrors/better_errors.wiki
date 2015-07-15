@@ -77,7 +77,7 @@ To open the files when using Vagrant use the [vagrant-host-path](https://github.
 The complete example will look like this:
 ```ruby
 # Allow usage on Vagrant
-if defined? BetterErrors
+if defined?(BetterErrors)
   # Opening files
   BetterErrors.editor = proc { |full_path, line|
     full_path = full_path.sub(Rails.root.to_s, ENV["VAGRANT_HOST_PATH"])
