@@ -15,7 +15,7 @@ If your Rails app is running from a shared folder in a VM, the path to your sour
 You can adjust the path used to generate open-in-editor links by putting this snippet of code in an initializer:
 
 ```ruby
-if defined? BetterErrors
+if defined?(BetterErrors)
   BetterErrors.editor = proc { |full_path, line|
     full_path = full_path.sub(Rails.root.to_s, your_local_path)
     "my-editor://open?url=file://#{full_path}&line=#{line}"
