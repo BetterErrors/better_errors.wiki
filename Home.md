@@ -45,7 +45,7 @@ end
 
 And in development.rb
 ```ruby
- BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined? BetterErrors
+ BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined?(BetterErrors)
 ```
 
 ## Opening files in iTerm+vim
@@ -68,7 +68,7 @@ If you use Pow and it doesn't detect that, just add the same line to .powconfig
 
 You can also set this per project, in initializer (```config/initializers/better_config.rb```):
 
-```BetterErrors.editor = :sublime if defined? BetterErrors```
+```BetterErrors.editor = :sublime if defined?(BetterErrors)```
 
 ## Better Errors with Vagrant
 
