@@ -1,21 +1,27 @@
 # Editor links
 If your Rails app is running from a shared folder in a virtual machine (Vagrant or Docker for exaample), the path to your source files from Rails' perspective will be different to the path seen by your editor.
 
-You can adjust the path used to generate open-in-editor links by putting this snippet of code in an initializer:
+You can adjust the path used to generate open-in-editor links using the [vagrant-host-path](https://github.com/MOZGIII/vagrant-host-path) gem.
+
+You then add the following to your project's `config/environments/development.rb`:
 
 ```ruby
 if defined?(BetterErrors)
   BetterErrors.editor = proc { |full_path, line|
-    full_path = full_path.sub(Rails.root.to_s, your_local_path)
-    "my-editor://open?url=file://#{full_path}&line=#{line}"
+    full_path = full_path.sub(Rails.root.to_s, ENV["VAGRANT_HOST_PATH"])
+    "subl://open?url=file://#{full_path}&line=#{line}"
   }
 end
 ```
 
-If you're working on a project with other developers, your base path may be not be the same as the other developers'.
+# Allowing access to your IP address
 
-You can use an environment variable to work around this by replacing `your_local_path` in the snippet above with `ENV["BETTER_ERRORS_PROJECT_PATH"]` and starting your Rails server like this:
+The following can be added to your `config/environments/development.rb`.
+When you connect to the virtual machine to run your project, it will allow the IP address that you are connecting from.
 
-```shell
-$ BETTER_ERRORS_PROJECT_PATH=/path/to/your/app rails server
+```ruby
+if defined?(BetterErrors) && ENV["SSH_CLIENT"]
+  host = ENV["SSH_CLIENT"].match(/\A([^\s]*)/)[1]
+  BetterErrors::Middleware.allow_ip! host if host
+end
 ```
