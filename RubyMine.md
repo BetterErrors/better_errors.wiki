@@ -1,7 +1,3 @@
 # Editor links
 
-Place this in `config/environments/development.rb`:
-
-```ruby
-BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined? BetterErrors
-```
+Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phallstrom/urlscheme_vim_in_iterm).
