@@ -1,4 +1,26 @@
-# Middleman
+# Frameworks that work
+
+## Sinatra
+
+Add the following to the top of your Sinatra application:
+
+```ruby
+require "better_errors"
+
+configure :development do
+  use BetterErrors::Middleware
+  BetterErrors.application_root = __dir__
+end
+```
+
+# Frameworks with issues
+
+## Hanami
+
+A demonstration of how to use Better Errors with Hanami is in [phoffer/hanami-better_errors](https://github.com/phoffer/hanami-better_errors).
+However, it demonstrates a bug that currently exists that keeps Better Errors from working.
+
+## Middleman
 
 Add the following to `config.rb`:
 
@@ -14,16 +36,3 @@ end
 ```
 
 There is currently a bug that keeps context information from loading using Middleman.
-
-# Sinatra
-
-Add the following to the top of your Sinatra application:
-
-```ruby
-require "better_errors"
-
-configure :development do
-  use BetterErrors::Middleware
-  BetterErrors.application_root = __dir__
-end
-```
