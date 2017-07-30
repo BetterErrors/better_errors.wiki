@@ -86,6 +86,9 @@ Support for these should be added to Better Errors soon.
 
 ### Atom
 
+(Currently Atom uses the `atom://` scheme, but it does not properly handle it.
+Until the project fixes [this issue](https://github.com/atom/atom/issues/2037), it is necessary to use a different scheme and install a custom URL handler.)
+
 Place this in `config/environments/development.rb`:
 
 ```ruby
