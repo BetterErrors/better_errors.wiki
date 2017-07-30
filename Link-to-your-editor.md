@@ -52,6 +52,10 @@ Also, Firefox will pass a lot of junk to the command, here's a suggestion for yo
 This is enabled if `$EDITOR` contains "vim".
 The URL is `mvim://open?url=file://%{file}&line=%{line}`.
 
+#### In iTerm
+
+Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phallstrom/urlscheme_vim_in_iterm).
+
 ### Sublime Text
 
 This is enabled if `$EDITOR` contains "subl".
@@ -84,7 +88,3 @@ Place this in `config/environments/development.rb`:
 ```ruby
 BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined? BetterErrors
 ```
-
-### Vim in iTerm
-
-Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phallstrom/urlscheme_vim_in_iterm).
