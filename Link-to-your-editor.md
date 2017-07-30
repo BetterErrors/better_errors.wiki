@@ -14,7 +14,7 @@ If you are using Pow, a tool for managing multiple web applications on Mac, [see
 If you are using Vagrant, Docker, or another virtualization mechanism, you may need to configure it to have the correct location of the source files on your machine.
 See [[Running on virtual machines]].
 
-### Forcing your preference on your team
+### Forcing your preference upon your team
 
 You can configure your Ruby project to force Better Errors to link to a specific editor, but this is not recommended, since each developer on your project may prefer a different editor.
 
