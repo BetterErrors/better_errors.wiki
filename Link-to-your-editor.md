@@ -9,7 +9,7 @@ If you haven't set `EDITOR`, that would be a good first step for making developm
 
 Some editors require you to take steps to install their command-line tool, and then you'll need to modify your `~/.bashrc` (stock macOS) or `~/.zshconfig` (if you use [ZSH](http://www.zsh.org)).
 
-If you are using Pow, a tool for managing multiple web applications on Mac, [see these instructions](Pow) to configure `EDITOR`.
+If you are using Pow, a tool for managing multiple web applications on Mac, [see these instructions](Running-in-Pow) to configure `EDITOR`.
 
 ### Forcing your preference on your team
 
