@@ -9,4 +9,6 @@ To fix this, you can add the following line to `~/.powconfig`:
 export EDITOR=mate
 ```
 
-(Or replace `mate` with your preferred editor.)
+(Or replace `mate` with your preferred editor's command-line tool.)
+
+Note that the command you provide here will not affect your terminal sessions, since it only sets the environment variable inside of the Pow environment.
