@@ -49,4 +49,4 @@ If an exception is raised during a non-HTML request, for example using `curl`, t
 
 You can then open the [[manual console]] to inspect and work with the most recent exception.
 
-![the manual console showing the most recent exception](https://github.com/charliesome/better_errors/blob/master/feature-screenshots/9-xhr-error-in-manual-console)
+![the manual console showing the most recent exception](https://github.com/charliesome/better_errors/blob/master/feature-screenshots/9-xhr-error-in-manual-console.jpg)
