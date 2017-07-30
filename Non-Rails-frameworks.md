@@ -18,7 +18,9 @@ end
 ## Hanami
 
 A demonstration of how to use Better Errors with Hanami is in [phoffer/hanami-better_errors](https://github.com/phoffer/hanami-better_errors).
-However, it demonstrates a bug that currently exists that keeps Better Errors from working.
+However, it demonstrates two bugs that keep Better Errors from working.
+
+(One of those issues is with Shotgun, a fix for which is described below.
 
 ## Middleman
 
@@ -36,3 +38,11 @@ end
 ```
 
 There is currently a bug that keeps context information from loading using Middleman.
+
+## Shotgun
+
+Shotgun causes every request to load all dependencies, including Better Errors.
+Better Errors relies on storing the most recent exception in memory, and Shotgun makes this impossible.
+
+The solution is to remove shotgun from your project.
+One alternative is [rerun](https://github.com/alexch/rerun), which instead restarts the application only when files within the application change.
