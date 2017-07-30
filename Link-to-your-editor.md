@@ -84,6 +84,16 @@ This is necessary for tools like git, where it must wait for you to edit the fil
 
 Support for these should be added to Better Errors soon.
 
+### Atom
+
+Place this in `config/environments/development.rb`:
+
+```ruby
+BetterErrors.editor='atm://open?url=file://%{file}&line=%{line}' if defined? BetterErrors
+```
+
+You will need to install [WizardOfOgz/atom-handler](https://github.com/WizardOfOgz/atom-handler/)
+
 ### RubyMine
 
 Place this in `config/environments/development.rb`:
