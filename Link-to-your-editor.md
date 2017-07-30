@@ -1,0 +1,90 @@
+Better Errors includes a link to the source code when you're looking at any exception.
+
+![link directly to the line and file in your editor](https://github.com/charliesome/better_errors/blob/master/feature-screenshots/5-open-editor.jpg)
+
+## Configuring
+
+By default, your `EDITOR` environment variable is used to determine which editing application you prefer.
+If you haven't set `EDITOR`, that would be a good first step for making development easier.
+
+Some editors require you to take steps to install their command-line tool, and then you'll need to modify your `~/.bashrc` (stock macOS) or `~/.zshconfig` (if you use [ZSH](http://www.zsh.org)).
+
+If you are using Pow, a tool for managing multiple web applications on Mac, [see these instructions](Pow) to configure `EDITOR`.
+
+### Forcing your preference on your team
+
+You can configure your Ruby project to force Better Errors to link to a specific editor, but this is not recommended, since each developer on your project may prefer a different editor.
+
+In a Rails project, place this in `config/environments/development.rb`:
+
+```rb
+if defined? BetterErrors
+  # Force all developers on this project to use Sublime, even if they prefer something else.
+  BetterErrors.editor = :sublime
+end
+```
+
+or if you are using an editor that is not supported directly by Better Errors, you can use:
+
+```rb
+if defined? BetterErrors
+  # Force all developers on this project to use Sublime, even if they prefer something else.
+  BetterErrors.editor='subl://open?file=%{file}&line=%{line}'
+end
+```
+
+## Supported editors
+
+Better Errors supports the following editors:
+
+### Emacs
+
+This is enabled if `$EDITOR` contains "emacs".
+The URL is `emacs://open?url=file://%{file}&line=%{line}`.
+
+#### Using Firefox
+
+You'll need to register the `emacs://` protocol in Firefox.
+Also, Firefox will pass a lot of junk to the command, here's a suggestion for your `bin/` folder: https://gist.github.com/nofxx/6987409
+
+### MacVIM
+
+This is enabled if `$EDITOR` contains "vim".
+The URL is `mvim://open?url=file://%{file}&line=%{line}`.
+
+### Sublime Text
+
+This is enabled if `$EDITOR` contains "subl".
+The URL is `subl://open?url=file://%{file}&line=%{line}`.
+
+You will need to install [a sublimetext URL handler](https://github.com/dhoulb/subl).
+
+### TextMate
+
+This is enabled by default, or if `$EDITOR` contains "mate".
+The URL is `txmt://open?url=file://%{file}&line=%{line}`.
+
+Add the following to your shell config:
+
+```sh
+export EDITOR="mate -w"
+```
+
+(The `-w` causes the command line tool to wait until you close the file before it continues.
+This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
+
+## Editors not currently supported
+
+Support for these should be added to Better Errors soon.
+
+### RubyMine
+
+Place this in `config/environments/development.rb`:
+
+```ruby
+BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined? BetterErrors
+```
+
+### Vim in iTerm
+
+Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phallstrom/urlscheme_vim_in_iterm).
