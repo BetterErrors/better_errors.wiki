@@ -1,7 +1,7 @@
 [Pow](http://pow.cx) is a great tool for running multiple projects on your development Mac.
 
 Pow runs each application in its own process.
-In some cases, your environment variables are not copied to each application's process.
+In some cases, your environment variables are not copied to each application's process, which can break the [auto-detection of your preferred editor](Link-to-your-editor).
 
 To fix this, you can add the following line to `~/.powconfig`:
 
