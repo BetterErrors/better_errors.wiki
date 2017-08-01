@@ -22,8 +22,9 @@ In a Rails project, place this in `config/environments/development.rb`:
 
 ```rb
 if defined? BetterErrors
-  # Force all developers on this project to use Sublime, even if they prefer something else.
-  BetterErrors.editor = :sublime
+  # Force all developers on this project to use Textmate, even if they prefer something else.
+
+  BetterErrors.editor = :txmt
 end
 ```
 
@@ -31,8 +32,8 @@ or if you are using an editor that is not supported directly by Better Errors, y
 
 ```rb
 if defined? BetterErrors
-  # Force all developers on this project to use Sublime, even if they prefer something else.
-  BetterErrors.editor='subl://open?file=%{file}&line=%{line}'
+  # Force all developers on this project to use VS Code, even if they prefer something else.
+  BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
 end
 ```
 
@@ -72,6 +73,16 @@ export EDITOR="mate -w"
 
 (The `-w` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
+
+### Visual Studio Code
+
+Set up the following config:
+
+```ruby
+BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
+```
+
+You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension.
 
 ## Editors not currently supported
 
