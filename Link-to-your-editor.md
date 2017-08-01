@@ -59,13 +59,6 @@ The URL is `mvim://open?url=file://%{file}&line=%{line}`.
 
 Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phallstrom/urlscheme_vim_in_iterm).
 
-### Sublime Text
-
-This is enabled if `$EDITOR` contains "subl".
-The URL is `subl://open?url=file://%{file}&line=%{line}`.
-
-You will need to install [a sublimetext URL handler](https://github.com/dhoulb/subl).
-
 ### TextMate
 
 This is enabled by default, or if `$EDITOR` contains "mate".
