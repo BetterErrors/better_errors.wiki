@@ -18,7 +18,7 @@ See [[Running on virtual machines]].
 
 You can configure your Ruby project to force Better Errors to link to a specific editor, but this is not recommended, since each developer on your project may prefer a different editor.
 
-In a Rails project, place this in `config/environments/development.rb`:
+If you want to do this even though it is not recommended, in a Rails project, place this in `config/environments/development.rb`:
 
 ```rb
 if defined? BetterErrors
@@ -74,17 +74,22 @@ export EDITOR="mate -w"
 (The `-w` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
 
-### Visual Studio Code
+### Sublime Text
 
-Set up the following config:
+This is enabled if `$EDITOR` contains "subl".
+The URL is `subl://open?url=file://%{file}&line=%{line}`.
 
-```ruby
-BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
+Add the following to your shell config:
+
+```sh
+export EDITOR="mate -w"
 ```
 
-You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension.
+You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
 
-## Editors not currently supported
+**If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
+
+## Editors not natively supported
 
 Support for these should be added to Better Errors soon.
 
@@ -108,3 +113,14 @@ Place this in `config/environments/development.rb`:
 ```ruby
 BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined? BetterErrors
 ```
+
+### Visual Studio Code
+
+Set up the following config:
+
+```ruby
+BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}" if defined? BetterErrors
+```
+
+You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension.
+
