@@ -1,5 +1,5 @@
 # Editor links
-If your Rails app is running from a shared folder in a virtual machine (Vagrant or Docker for exaample), the path to your source files from Rails' perspective will be different to the path seen by your editor.
+If your Rails app is running from a shared folder in a virtual machine (Vagrant or Docker for example), the path to your source files from Rails' perspective will be different to the path seen by your editor.
 
 You can adjust the path used to generate open-in-editor links using the [vagrant-host-path](https://github.com/MOZGIII/vagrant-host-path) gem.
 
