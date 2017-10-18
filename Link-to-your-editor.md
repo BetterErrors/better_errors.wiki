@@ -104,7 +104,10 @@ Place this in `config/environments/development.rb`:
 BetterErrors.editor='atm://open?url=file://%{file}&line=%{line}' if defined? BetterErrors
 ```
 
-You will need to install [WizardOfOgz/atom-handler](https://github.com/WizardOfOgz/atom-handler/)
+You will need to install one of the following:
+* [WizardOfOgz/atom-handler](https://github.com/WizardOfOgz/atom-handler/) for macOS
+* [UziTech/atom-url-handler](https://github.com/UziTech/atom-url-handler) for Windows
+* [eclemens/atom-url-handler](https://github.com/eclemens/atom-url-handler) for Linux
 
 ### RubyMine
 
