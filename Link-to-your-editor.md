@@ -51,6 +51,11 @@ The URL is `emacs://open?url=file://%{file}&line=%{line}`.
 You'll need to register the `emacs://` protocol in Firefox.
 Also, Firefox will pass a lot of junk to the command, here's a suggestion for your `bin/` folder: https://gist.github.com/nofxx/6987409
 
+### IntelliJ IDEA
+
+This is enabled if `$EDITOR` contains "idea".
+The URL is `idea://open?file=%{file}&line=%{line}`.
+
 ### MacVIM
 
 This is enabled if `$EDITOR` contains "vim".
@@ -60,19 +65,10 @@ The URL is `mvim://open?url=file://%{file}&line=%{line}`.
 
 Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phallstrom/urlscheme_vim_in_iterm).
 
-### TextMate
+### RubyMine
 
-This is enabled by default, or if `$EDITOR` contains "mate".
-The URL is `txmt://open?url=file://%{file}&line=%{line}`.
-
-Add the following to your shell config:
-
-```sh
-export EDITOR="mate -w"
-```
-
-(The `-w` causes the command line tool to wait until you close the file before it continues.
-This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
+This is enabled if `$EDITOR` contains "rubymine".
+The URL is `rubymine://open?file=%{file}&line=%{line}`.
 
 ### Sublime Text
 
@@ -88,6 +84,20 @@ export EDITOR="mate -w"
 You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
 
 **If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
+
+### TextMate
+
+This is enabled by default, or if `$EDITOR` contains "mate".
+The URL is `txmt://open?url=file://%{file}&line=%{line}`.
+
+Add the following to your shell config:
+
+```sh
+export EDITOR="mate -w"
+```
+
+(The `-w` causes the command line tool to wait until you close the file before it continues.
+This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
 
 ## Editors not natively supported
 
@@ -126,4 +136,3 @@ BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}" if defined
 ```
 
 You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension.
-
