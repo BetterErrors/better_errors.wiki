@@ -122,14 +122,6 @@ You will need to install one of the following:
 * [UziTech/atom-url-handler](https://github.com/UziTech/atom-url-handler) for Windows
 * [eclemens/atom-url-handler](https://github.com/eclemens/atom-url-handler) for Linux
 
-### RubyMine
-
-Place this in `config/environments/development.rb`:
-
-```ruby
-BetterErrors.editor='x-mine://open?file=%{file}&line=%{line}' if defined? BetterErrors
-```
-
 ### Visual Studio Code
 
 Set up the following config:
