@@ -75,15 +75,18 @@ The URL is `rubymine://open?file=%{file}&line=%{line}`.
 This is enabled if `$EDITOR` contains "subl".
 The URL is `subl://open?url=file://%{file}&line=%{line}`.
 
-Add the following to your shell config:
-
-```sh
-export EDITOR="mate -w"
-```
-
 You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
 
 **If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
+
+Add the following to your shell config:
+
+```sh
+export EDITOR="subl -w"
+```
+
+(The `-w` causes the command line tool to wait until you close the file before it continues.
+This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
 
 ### TextMate
 
