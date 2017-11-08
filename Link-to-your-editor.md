@@ -108,19 +108,13 @@ Support for these should be added to Better Errors soon.
 
 ### Atom
 
-(Currently Atom uses the `atom://` scheme, but it does not properly handle it.
-Until the project fixes [this issue](https://github.com/atom/atom/issues/2037), it is necessary to use a different scheme and install a custom URL handler.)
+Atom v1.23.0 added support for [URI Handling](https://blog.atom.io/2017/11/07/atom-1-22.html#uri-handling)
 
-Place this in `config/environments/development.rb`:
+You'll need to add the [`open`](https://atom.io/packages/open) package in atom and add the following to `config/environments/development.rb`:
 
 ```ruby
-BetterErrors.editor='atm://open?url=file://%{file}&line=%{line}' if defined? BetterErrors
+BetterErrors.editor='atom://open?url=file://%{file}&line=%{line}' if defined? BetterErrors
 ```
-
-You will need to install one of the following:
-* [WizardOfOgz/atom-handler](https://github.com/WizardOfOgz/atom-handler/) for macOS
-* [UziTech/atom-url-handler](https://github.com/UziTech/atom-url-handler) for Windows
-* [eclemens/atom-url-handler](https://github.com/eclemens/atom-url-handler) for Linux
 
 ### Visual Studio Code
 
