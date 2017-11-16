@@ -108,20 +108,61 @@ Support for these should be added to Better Errors soon.
 
 ### Atom
 
-Atom v1.23.0 added support for [URI Handling](https://blog.atom.io/2017/11/07/atom-1-22.html#uri-handling)
+#### v1.23
 
-You'll need to add the [`open`](https://atom.io/packages/open) package in atom and add the following to `config/environments/development.rb`:
+Atom 1.23 (currently in beta) [added support for open/file URLs](https://github.com/atom/atom/pull/15935).
+At the current time though, it has not been released so support has not been added directly to Better Errors.
+
+In the meantime, add the following to `config/environments/development.rb`:
 
 ```ruby
-BetterErrors.editor='atom://open?url=file://%{file}&line=%{line}' if defined? BetterErrors
+if defined? BetterErrors && ENV['EDITOR'].include?('atom')
+  BetterErrors.editor = proc { |file, line|
+    "atom://core/open/file?filename=#{CGI.escape(file)}&line=#{line-1}"
+  }
+end
 ```
+
+Install the Shell Commands from within Atom and add the following to your shell config:
+
+```sh
+export EDITOR="atom"
+```
+
+(If you're using the beta version of Atom, that will need to be `atom-beta` instead of `atom`.)
+
+#### Previous versions
+
+Atom v1.22 added support for packages to perform [URI Handling](https://blog.atom.io/2017/11/07/atom-1-22.html#uri-handling)
+
+You'll need to add the [`open` package](https://atom.io/packages/open) to Atom and add the following to `config/environments/development.rb`:
+
+```ruby
+if defined? BetterErrors && ENV['EDITOR'].include?('atom')
+  BetterErrors.editor='atom://open?url=file://%{file}&line=%{line}'
+end
+```
+
+Install the Shell Commands from within Atom and add the following to your shell config:
+
+```sh
+export EDITOR="atom"
+```
+
+Unfortunately there is no way for a project to support URLs for both 1.23 and older versions at the same time.
 
 ### Visual Studio Code
 
-Set up the following config:
+You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension and add the following to `config/environments/development.rb`:
 
 ```ruby
-BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}" if defined? BetterErrors
+if defined? BetterErrors && ENV['EDITOR'].include?('code')
+  BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
+end
 ```
 
-You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension.
+[Install the command-line tools](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line) and add the following to your shell config:
+
+```sh
+export EDITOR="code"
+```
