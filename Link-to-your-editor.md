@@ -111,12 +111,12 @@ Support for these should be added to Better Errors soon.
 Atom 1.23 [added support for open/file URLs](https://github.com/atom/atom/pull/15935).
 At the current time though, it has not been released so support has not been added directly to Better Errors.
 
-In the meantime, assuming you have v1.23 of Atom, add the following to `config/environments/development.rb`:
+In the meantime, assuming you have v1.23 or higher of Atom, add the following to `config/environments/development.rb`:
 
 ```ruby
 if defined? BetterErrors && ENV['EDITOR'].include?('atom')
   BetterErrors.editor = proc { |file, line|
-    "atom://core/open/file?filename=#{CGI.escape(file)}&line=#{line-1}"
+    "atom://core/open/file?filename=#{CGI.escape(file)}&line=#{line}"
   }
 end
 ```
