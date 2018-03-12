@@ -132,16 +132,18 @@ Unfortunately there is no way for a project to support URLs for both 1.23 and ol
 
 ### Visual Studio Code
 
-You'll need to install the [vscode-handler](https://github.com/shengyou/vscode-handler) extension and add the following to `config/environments/development.rb`:
+First, [install the command-line tools](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line)
 
-```ruby
-if defined? BetterErrors && ENV['EDITOR'].include?('code')
-  BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
-end
-```
-
-[Install the command-line tools](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line) and add the following to your shell config:
+Add the following to your shell config:
 
 ```sh
 export EDITOR="code"
+```
+
+Add the following to `config/environments/development.rb`:
+
+```ruby
+if defined? BetterErrors && ENV['EDITOR'].include?('code')
+  BetterErrors.editor = proc { |file, line| "vscode://file#{file}:#{line}" }
+end
 ```
