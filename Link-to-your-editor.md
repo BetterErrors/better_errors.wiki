@@ -14,16 +14,17 @@ If you are using Pow, a tool for managing multiple web applications on Mac, [see
 If you are using Vagrant, Docker, or another virtualization mechanism, you may need to configure it to have the correct location of the source files on your machine.
 See [[Running on virtual machines]].
 
-### Forcing your preference upon your team
+### Customising your editor
 
-You can configure your Ruby project to force Better Errors to link to a specific editor, but this is not recommended, since each developer on your project may prefer a different editor.
+You can configure your Ruby project to force Better Errors to link to a specific editor.
+But it is not recommended to enforce this globally, since each developer on your project may prefer a different editor.
 
-If you want to do this even though it is not recommended, in a Rails project, place this in `config/environments/development.rb`:
+So add `config/initializers/better_errors.rb` to your [global .gitignore](https://help.github.com/articles/ignoring-files/#create-a-global-gitignore) or the project `.gitignore` file.
+
+Place this in `config/initializers/better_errors.rb`:
 
 ```rb
 if defined? BetterErrors
-  # Force all developers on this project to use Textmate, even if they prefer something else.
-
   BetterErrors.editor = :txmt
 end
 ```
@@ -32,7 +33,6 @@ or if you are using an editor that is not supported directly by Better Errors, y
 
 ```rb
 if defined? BetterErrors
-  # Force all developers on this project to use VS Code, even if they prefer something else.
   BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
 end
 ```
