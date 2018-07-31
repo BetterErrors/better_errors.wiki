@@ -24,7 +24,7 @@ So add `config/initializers/better_errors.rb` to your [global .gitignore](https:
 Place this in `config/initializers/better_errors.rb`:
 
 ```rb
-if defined? BetterErrors
+if defined?(BetterErrors)
   BetterErrors.editor = :txmt
 end
 ```
@@ -32,7 +32,7 @@ end
 or if you are using an editor that is not supported directly by Better Errors, you can use:
 
 ```rb
-if defined? BetterErrors
+if defined?(BetterErrors)
   BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
 end
 ```
@@ -114,7 +114,7 @@ At the current time though, it has not been released so support has not been add
 In the meantime, assuming you have v1.23 or higher of Atom, add the following to `config/environments/development.rb`:
 
 ```ruby
-if defined? BetterErrors && ENV['EDITOR'].include?('atom')
+if defined?(BetterErrors) && ENV['EDITOR'].include?('atom')
   BetterErrors.editor = proc { |file, line|
     "atom://core/open/file?filename=#{CGI.escape(file)}&line=#{line}"
   }
@@ -143,7 +143,7 @@ export EDITOR="code"
 Add the following to `config/environments/development.rb`:
 
 ```ruby
-if defined? BetterErrors && ENV['EDITOR'].include?('code')
+if defined?(BetterErrors) && ENV['EDITOR'].include?('code')
   BetterErrors.editor = proc { |file, line| "vscode://file#{file}:#{line}" }
 end
 ```
