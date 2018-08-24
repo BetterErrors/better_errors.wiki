@@ -33,7 +33,8 @@ or if you are using an editor that is not supported directly by Better Errors, y
 
 ```rb
 if defined?(BetterErrors)
-  BetterErrors.editor = "vscode://open?url=file://%{file}&line=%{line}"
+  BetterErrors.editor = "vscode://file%{file}:%{line}"
+
 end
 ```
 
