@@ -13,6 +13,15 @@ if defined?(BetterErrors)
   }
 end
 ```
+ For VS Code:
+```ruby
+if defined?(BetterErrors)
+  BetterErrors.editor = proc { |full_path, line|
+    full_path = full_path.sub(Rails.root.to_s, ENV["VAGRANT_HOST_PATH"])
+    "vscode://file#{full_path}:#{line}"
+  }
+end
+```
 
 # Allowing access to your IP address
 
