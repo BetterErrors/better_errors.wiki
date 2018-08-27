@@ -132,13 +132,9 @@ export EDITOR="mate -w"
 (The `-w` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
 
-## Editors not natively supported
-
-Support for these should be added to Better Errors soon.
-
 ### Visual Studio Code
 
-First, [install the command-line tools](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line)
+[Install the command-line tools](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line)
 
 Add the following to your shell config:
 
@@ -146,10 +142,7 @@ Add the following to your shell config:
 export EDITOR="code"
 ```
 
-Add the following to `config/environments/development.rb`:
+## Editors not natively supported
 
-```ruby
-if defined?(BetterErrors) && ENV['EDITOR'].include?('code')
-  BetterErrors.editor = proc { |file, line| "vscode://file#{file}:#{line}" }
-end
-```
+Is your preferred editor missing?
+Please open an Issue or Pull Request.
