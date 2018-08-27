@@ -42,9 +42,24 @@ end
 
 Better Errors supports the following editors:
 
+### Atom
+
+Atom v1.23 [added support for open/file URLs](https://github.com/atom/atom/pull/15935).
+
+Install the Shell Commands from within Atom and add the following to your shell config:
+
+```sh
+export EDITOR="atom"
+```
+
 ### Emacs
 
-This is enabled if `$EDITOR` contains "emacs".
+Add the following to your shell config:
+
+```sh
+export EDITOR="emacs"
+```
+
 The URL is `emacs://open?url=file://%{file}&line=%{line}`.
 
 #### Using Firefox
@@ -54,12 +69,22 @@ Also, Firefox will pass a lot of junk to the command, here's a suggestion for yo
 
 ### IntelliJ IDEA
 
-This is enabled if `$EDITOR` contains "idea".
+Add the following to your shell config:
+
+```sh
+export EDITOR="idea"
+```
+
 The URL is `idea://open?file=%{file}&line=%{line}`.
 
 ### MacVIM
 
-This is enabled if `$EDITOR` contains "vim".
+Add the following to your shell config:
+
+```sh
+export EDITOR="vim"
+```
+
 The URL is `mvim://open?url=file://%{file}&line=%{line}`.
 
 #### In iTerm
@@ -68,17 +93,15 @@ Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phall
 
 ### RubyMine
 
-This is enabled if `$EDITOR` contains "rubymine".
+Add the following to your shell config:
+
+```sh
+export EDITOR="rubymine"
+```
+
 The URL is `rubymine://open?file=%{file}&line=%{line}`.
 
 ### Sublime Text
-
-This is enabled if `$EDITOR` contains "subl".
-The URL is `subl://open?url=file://%{file}&line=%{line}`.
-
-You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
-
-**If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
 
 Add the following to your shell config:
 
@@ -86,12 +109,18 @@ Add the following to your shell config:
 export EDITOR="subl -w"
 ```
 
+You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
+
+**If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
+
 (The `-w` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
 
+The URL is `subl://open?url=file://%{file}&line=%{line}`.
+
 ### TextMate
 
-This is enabled by default, or if `$EDITOR` contains "mate".
+TextMate-compatible URLs are enabled by default, or if `$EDITOR` contains "mate".
 The URL is `txmt://open?url=file://%{file}&line=%{line}`.
 
 Add the following to your shell config:
@@ -106,30 +135,6 @@ This is necessary for tools like git, where it must wait for you to edit the fil
 ## Editors not natively supported
 
 Support for these should be added to Better Errors soon.
-
-### Atom
-
-Atom 1.23 [added support for open/file URLs](https://github.com/atom/atom/pull/15935).
-At the current time though, it has not been released so support has not been added directly to Better Errors.
-
-In the meantime, assuming you have v1.23 or higher of Atom, add the following to `config/environments/development.rb`:
-
-```ruby
-if defined?(BetterErrors) && ENV['EDITOR'].include?('atom')
-  BetterErrors.editor = proc { |file, line|
-    "atom://core/open/file?filename=#{CGI.escape(file)}&line=#{line}"
-  }
-end
-```
-
-Install the Shell Commands from within Atom and add the following to your shell config:
-
-```sh
-export EDITOR="atom"
-```
-
-(If you're using the beta version of Atom, that will need to be `atom-beta` instead of `atom`.
-Unfortunately there is no way for a project to support URLs for both 1.23 and older versions at the same time.)
 
 ### Visual Studio Code
 
