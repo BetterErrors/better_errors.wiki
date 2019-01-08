@@ -136,11 +136,14 @@ This is necessary for tools like git, where it must wait for you to edit the fil
 
 [Install the command-line tools](https://code.visualstudio.com/docs/setup/mac#_launching-from-the-command-line)
 
-Add the following to your shell config:
+Add the following to your shell config (on MacOS put this in ~/.bash_profile :
 
 ```sh
-export EDITOR="code"
+export EDITOR="code --wait"
 ```
+
+(The `--wair` causes the command line tool to wait until you close the file before it continues.
+This is necessary for tools like git, where it must wait for you to edit the file before continuing. Also very handy for credentials.yml.enc in Rails >5.2).
 
 ## Editors not natively supported
 
