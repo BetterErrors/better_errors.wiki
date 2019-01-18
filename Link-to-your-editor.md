@@ -100,6 +100,7 @@ export EDITOR="rubymine"
 ```
 
 The URL is `rubymine://open?file=%{file}&line=%{line}`.
+If this doesn't work, please try `x-mine://open?file=%{file}&line=%{line}`.
 
 ### Sublime Text
 
