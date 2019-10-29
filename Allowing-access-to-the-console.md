@@ -2,6 +2,15 @@ Currently, you get the default page if you are not accessing from localhost.
 
 Obviously, the Better Errors console is not something you want to expose to the public, and there may be sensitive information available in the backtrace.
 
+## Rails local requests
+
+Rails has a configuration variable named `consider_requests_local` that Better Errors uses to determine if the console can be shown.
+Better Errors will only show the console if `consider_requests_local` is enabled.
+It's enabled by default in development.
+
+However, Better Errors only shows the console when `consider_requests_local` is enabled _and_ when the IP address matches the pattern given.
+So follow the instructions below to allow additional IP addresses to reach the console.
+
 ## Running on a virtual machine
 
 If you run your application in Vagrant, Docker, VirtualBox or another container service, you will need to take additional steps to give yourself access.
@@ -15,8 +24,11 @@ For example, on Rails modify `config/environments/development.rb`:
   # Allow a specific IP address:
   BetterErrors::Middleware.allow_ip! '192.168.1.2'
 
-  # Allow an entire block of addresses using CIDR notation:
+  # Allow the local 192.168.x.x block of addresses using CIDR notation:
   BetterErrors::Middleware.allow_ip! '192.168.0.0/16'
+
+  # Allow the same block using an IpAddr object:
+  BetterErrors::Middleware.allow_ip! IpAddr.new('192.168.0.0/16')
 ```
 
 Note that the `allow_ip!` is actually backed by a `Set`, so you can add more than one IP address or subnet.
