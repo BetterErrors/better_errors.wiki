@@ -1,5 +1,15 @@
 # Frameworks that work
 
+## Rack
+
+```ruby
+require "better_errors"
+
+if ENV["RACK_ENV"] == "development"
+  use BetterErrors::Middleware
+end
+```
+
 ## Sinatra
 
 Add the following to the top of your Sinatra application:
