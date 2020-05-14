@@ -9,7 +9,7 @@ If you haven't set `EDITOR`, that would be a good first step for making developm
 
 Some editors require you to take steps to install their command-line tool, and then you'll need to modify your `~/.bashrc` (stock macOS) or `~/.zshconfig` (if you use [ZSH](http://www.zsh.org)).
 
-If you are using Pow, a tool for managing multiple web applications on Mac, [see these instructions](Running-in-Pow) to configure Pow.
+If you are using Pow or [puma-dev](https://github.com/puma/puma-dev) for managing multiple web applications [see these instructions](Running-in-Pow).
 
 If you are using Vagrant, Docker, or another virtualization mechanism, you may need to configure it to have the correct location of the source files on your machine.
 See [[Running on virtual machines]].
