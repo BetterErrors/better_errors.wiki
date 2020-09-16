@@ -4,11 +4,11 @@ Obviously, the Better Errors console is not something you want to expose to the 
 
 ## Rails local requests
 
-Rails has a configuration variable named `consider_requests_local` that Better Errors uses to determine if the console can be shown.
-Better Errors will only show the console if `consider_requests_local` is enabled.
+Rails has a configuration variable named `consider_all_requests_local` that Better Errors uses to determine if the console can be shown.
+Better Errors will only show the console if `consider_all_requests_local` is enabled.
 It's enabled by default in development.
 
-However, Better Errors only shows the console when `consider_requests_local` is enabled _and_ when the IP address matches the pattern given.
+However, Better Errors only shows the console when `consider_all_requests_local` is enabled _and_ when the IP address matches the pattern given.
 So follow the instructions below to allow additional IP addresses to reach the console.
 
 ## Running on a virtual machine
