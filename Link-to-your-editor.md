@@ -14,14 +14,15 @@ If you are using Pow or [puma-dev](https://github.com/puma/puma-dev) for managin
 If you are using Vagrant, Docker, or another virtualization mechanism, you may need to configure it to have the correct location of the source files on your machine.
 See [[Running on virtual machines]].
 
-### Customising your editor
+### Forcing a specific editor
 
 You can configure your Ruby project to force Better Errors to link to a specific editor.
-But it is not recommended to enforce this globally, since each developer on your project may prefer a different editor.
 
-So add `config/initializers/better_errors.rb` to your [global .gitignore](https://help.github.com/articles/ignoring-files/#create-a-global-gitignore) or the project `.gitignore` file.
+**But this is not recommended, since each developer on your project may prefer a different editor.**
 
-Place this in `config/initializers/better_errors.rb`:
+If you must configure Better Errors this way, add `config/initializers/better_errors.rb` to your [global .gitignore](https://help.github.com/articles/ignoring-files/#create-a-global-gitignore) or the project `.gitignore` file.
+
+Place the following in `config/initializers/better_errors.rb`:
 
 ```rb
 if defined?(BetterErrors)
@@ -39,7 +40,9 @@ end
 
 ## Supported editors
 
-Better Errors supports the following editors:
+Better Errors supports the following editors.
+
+See [`BetterErrors::POSSIBLE_EDITOR_PRESETS`](https://github.com/BetterErrors/better_errors/blob/master/lib/better_errors.rb#L16) for more details.
 
 ### Atom
 
