@@ -14,30 +14,6 @@ If you are using Pow or [puma-dev](https://github.com/puma/puma-dev) for managin
 If you are using Vagrant, Docker, or another virtualization mechanism, you may need to configure it to have the correct location of the source files on your machine.
 See [[Running on virtual machines]].
 
-### Forcing a specific editor
-
-You can configure your Ruby project to force Better Errors to link to a specific editor.
-
-**But this is not recommended, since each developer on your project may prefer a different editor.**
-
-If you must configure Better Errors this way, add `config/initializers/better_errors.rb` to your [global .gitignore](https://help.github.com/articles/ignoring-files/#create-a-global-gitignore) or the project `.gitignore` file.
-
-Place the following in `config/initializers/better_errors.rb`:
-
-```rb
-if defined?(BetterErrors)
-  BetterErrors.editor = :txmt
-end
-```
-
-or if you are using an editor that is not supported directly by Better Errors, you can use:
-
-```rb
-if defined?(BetterErrors)
-  BetterErrors.editor = "vscode://file/%{file}:%{line}"
-end
-```
-
 ## Supported editors
 
 Better Errors supports the following editors.
@@ -148,7 +124,45 @@ export EDITOR="code --wait"
 (The `--wait` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing. Also very handy for credentials.yml.enc in Rails >5.2).
 
-## Editors not natively supported
+## Editors not supported
 
 Is your preferred editor missing?
 Please open an Issue or Pull Request.
+
+### Panic Nova
+
+Nova does not currently support opening files through a `nova://` scheme URL.
+
+## Forcing a specific editor
+
+You can configure your Ruby project to force Better Errors to link to a specific editor.
+
+**But this is not recommended, since each developer on your project may prefer a different editor.**
+
+If you must configure Better Errors this way, add `config/initializers/better_errors.rb` to your [global .gitignore](https://help.github.com/articles/ignoring-files/#create-a-global-gitignore) or the project `.gitignore` file.
+
+Place the following in `config/initializers/better_errors.rb`:
+
+```rb
+if defined?(BetterErrors)
+  BetterErrors.editor = :txmt
+end
+```
+
+If you're using an editor that is not supported directly by Better Errors, you can provide a formatting string, for example:
+
+```rb
+if defined?(BetterErrors)
+  BetterErrors.editor = "vscode://file/%{file}:%{line}"
+end
+```
+
+Or if you need to change the way the string is assembled, you can provide a proc, for example:
+
+```rb
+if defined?(BetterErrors)
+  BetterErrors.editor = proc { |file, line|
+    "vscode://file/%{file}:%{line}" % { file: URI.encode_www_form_component(file), line: line }
+  }
+end
+```
