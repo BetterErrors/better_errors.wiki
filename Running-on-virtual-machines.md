@@ -1,9 +1,9 @@
 # Editor links
-If your Rails app is running from a shared folder in a virtual machine (Vagrant or Docker for example), the path to your source files from Rails' perspective will be different to the path seen by your editor.
+If your Rails app is running in a virtual machine (e.g. Vagrant, Docker, or Windows Subsystem for Linux), the path to your source files from Rails' perspective will be different to the path seen by your editor.
 
 You can adjust the path used to generate open-in-editor links using the [vagrant-host-path](https://github.com/MOZGIII/vagrant-host-path) gem.
 
-You then add the following to your project's `config/environments/development.rb`:
+You then add something like the following to your project's `config/environments/development.rb`, depending on your editor:
 
 ```ruby
 if defined?(BetterErrors)
@@ -13,7 +13,8 @@ if defined?(BetterErrors)
   }
 end
 ```
- For VS Code:
+
+For VS Code:
 ```ruby
 if defined?(BetterErrors)
   BetterErrors.editor = proc { |full_path, line|
