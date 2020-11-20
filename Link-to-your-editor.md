@@ -9,6 +9,7 @@ If you haven't set `$EDITOR`, that would be a good first step for making develop
 
 If you prefer that Better Errors use a different editor than the one in your `$EDITOR`, set the `$BETTER_ERRORS_EDITOR` environment variable.
 It will take precedence.
+(But this is supported only by v2.9 and higher.)
 
 Some editors require you to take steps to install their command-line tool.
 
@@ -31,6 +32,7 @@ Better Errors supports the following editors.
 
 > If your editor is not listed, you can instead set `$BETTER_ERRORS_EDITOR_URL` to a string like the `url`s listed there.
 > By doing this, you can customize the URL to anything you want, including cloud editors.
+> (But this is supported only by v2.9 and higher.)
 
 ### Atom
 
