@@ -4,21 +4,33 @@ Better Errors includes a link to the source code when you're looking at any exce
 
 ## Configuring
 
-By default, your `EDITOR` environment variable is used to determine which editing application you prefer.
-If you haven't set `EDITOR`, that would be a good first step for making development easier.
+By default, your `$EDITOR` environment variable is used to determine which editing application you prefer.
+If you haven't set `$EDITOR`, that would be a good first step for making development easier.
 
-Some editors require you to take steps to install their command-line tool, and then you'll need to modify your `~/.bashrc` (stock macOS) or `~/.zshconfig` (if you use [ZSH](http://www.zsh.org)).
+If you prefer that Better Errors use a different editor than the one in your `$EDITOR`, set the `$BETTER_ERRORS_EDITOR` environment variable.
+It will take precedence.
+
+Some editors require you to take steps to install their command-line tool.
+
+Then you'll need to modify your `~/.bashrc` or `~/.zshrc` depending on which shell you use, to set `$EDITOR`.
 
 If you are using Pow or [puma-dev](https://github.com/puma/puma-dev) for managing multiple web applications see [[Running in Puma dev or Pow]].
 
 If you are using Vagrant, Docker, or another virtualization mechanism, you may need to configure it to have the correct location of the source files on your machine.
 See [[Running on virtual machines]].
 
+If your editor is not supported, we strongly recommend against modifying your software project to point to a specific editor.
+This is because every developer might have different preferences.
+
 ## Supported editors
 
 Better Errors supports the following editors.
 
-See [`BetterErrors::POSSIBLE_EDITOR_PRESETS`](https://github.com/BetterErrors/better_errors/blob/master/lib/better_errors.rb#L16) for more details.
+> See [`BetterErrors::Editor::KNOWN_EDITORS`](https://github.com/BetterErrors/better_errors/blob/master/lib/better_errors/editor.rb) for more information.
+> If your `$EDITOR` matches the `sniff` pattern, the listed editor will be used.
+
+> If your editor is not listed, you can instead set `$BETTER_ERRORS_EDITOR_URL` to a string like the `url`s listed there.
+> By doing this, you can customize the URL to anything you want, including cloud editors.
 
 ### Atom
 
