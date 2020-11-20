@@ -1,7 +1,7 @@
 # Editor links
 If your app is running in a virtual machine (e.g. Vagrant, Docker, or Windows Subsystem for Linux), the path to your source files from the perspective of your running project will be different than the path seen by your editor.
 
-## Better Errors v2.9
+## Better Errors v2.9 and newer
 
 As of v2.9, this can be solved using two environment variables:
 
