@@ -138,11 +138,11 @@ export EDITOR="code --wait"
 (The `--wait` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing. Also very handy for credentials.yml.enc in Rails >5.2).
 
-For [VS Code remote targets](https://stackoverflow.com/q/66582696/278842), the following initializer works (see below):
+For [VS Code remote targets under WSL](https://stackoverflow.com/q/66582696/278842), the following initializer works (see below):
 
 ```{rb}
-if defined?(BetterErrors)
-  BetterErrors.editor = "vscode://vscode-remote/wsl+#{ENV['WSL_DISTRO_NAME']}%{file_unencoded}:%{line}"
+if defined?(BetterErrors) && (distro_name = ENV['WSL_DISTRO_NAME'])
+  BetterErrors.editor = "vscode://vscode-remote/wsl+#{distro_name}%{file_unencoded}:%{line}"
 end
 ```
 
