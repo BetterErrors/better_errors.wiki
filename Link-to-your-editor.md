@@ -92,7 +92,9 @@ export EDITOR="rubymine"
 ```
 
 The URL is `rubymine://open?file=%{file}&line=%{line}`.
-If this doesn't work, please try `x-mine://open?file=%{file}&line=%{line}`.
+If this doesn't work, please try `x-mine://open?file=%{file}&line=%{line}`. 
+
+In newer version of RubyMine you have to enable the Command-Line Launcher first. This can be done via the Toolbox App (Jetbrain’s tool to manage their products updates and configurations).
 
 ### Sublime Text
 
