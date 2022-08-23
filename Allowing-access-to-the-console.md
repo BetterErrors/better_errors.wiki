@@ -27,8 +27,8 @@ For example, on Rails modify `config/environments/development.rb`:
   # Allow the local 192.168.x.x block of addresses using CIDR notation:
   BetterErrors::Middleware.allow_ip! '192.168.0.0/16'
 
-  # Allow the same block using an IpAddr object:
-  BetterErrors::Middleware.allow_ip! IpAddr.new('192.168.0.0/16')
+  # Allow the same block using an IPAddr object:
+  BetterErrors::Middleware.allow_ip! IPAddr.new('192.168.0.0/16')
 ```
 
 Note that the `allow_ip!` is actually backed by a `Set`, so you can add more than one IP address or subnet.
