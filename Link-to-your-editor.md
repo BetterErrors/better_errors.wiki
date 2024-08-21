@@ -85,6 +85,8 @@ Instructions are in [phallstrom/urlscheme_vim_in_iterm](https://github.com/phall
 
 ### RubyMine
 
+In newer version of RubyMine you have to enable the Command-Line Launcher. This can be done via the Jetbrains Toolbox App.
+
 Add the following to your shell config:
 
 ```sh
@@ -92,11 +94,12 @@ export EDITOR="rubymine"
 ```
 
 The URL is `rubymine://open?file=%{file}&line=%{line}`.
-If this doesn't work, please try `x-mine://open?file=%{file}&line=%{line}`. 
 
-In newer version of RubyMine you have to enable the Command-Line Launcher first. This can be done via the Toolbox App (Jetbrain’s tool to manage their products updates and configurations).
+If this doesn't work, you can instead use the "Forcing a specific editor" method (see below) with `'x-mine://open?file=%{file}&line=%{line}'`. 
 
 ### Sublime Text
+
+You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
 
 Add the following to your shell config:
 
@@ -104,12 +107,10 @@ Add the following to your shell config:
 export EDITOR="subl -w"
 ```
 
-You'll need to install [subl handler](https://github.com/inopinatus/sublime_url) or something similar.
-
-**If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
-
 (The `-w` causes the command line tool to wait until you close the file before it continues.
 This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
+
+**If you installed a sublime URL handler before August 2017, please see [this security advisory](https://inopinatus.org/2017/08/02/shell-command-execution-vulnerability-in-subl-a-third-party-sublime-text-url-handler/) and remove your old URL handler.**
 
 The URL is `subl://open?url=file://%{file}&line=%{line}`.
 
@@ -137,8 +138,8 @@ Add the following to your shell config (on MacOS put this in ~/.bash_profile :
 export EDITOR="code --wait"
 ```
 
-(The `--wait` causes the command line tool to wait until you close the file before it continues.
-This is necessary for tools like git, where it must wait for you to edit the file before continuing. Also very handy for credentials.yml.enc in Rails >5.2).
+(The `-w` causes the command line tool to wait until you close the file before it continues.
+This is necessary for tools like git, where it must wait for you to edit the file before continuing.)
 
 For [VS Code remote targets under WSL](https://stackoverflow.com/q/66582696/278842), the following initializer works (see below):
 
