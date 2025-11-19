@@ -10,6 +10,10 @@ if ENV["RACK_ENV"] == "development"
 end
 ```
 
+## Hanami
+
+`better_errors` is included with `hanami-webconsole`, and works out of the box without changes.
+
 ## Sinatra
 
 Add the following to the top of your Sinatra application:
@@ -24,28 +28,6 @@ end
 ```
 
 # Frameworks with issues
-
-## Hanami
-
-A demonstration of how to use Better Errors with Hanami is in [phoffer/hanami-better_errors](https://github.com/phoffer/hanami-better_errors).
-However, it demonstrates two bugs that keep Better Errors from working.
-
-(One of those issues is with Shotgun, a fix for which is described below.
-
-## Middleman
-
-Add the following to `config.rb`:
-
-```ruby
-require "better_errors"
-require "binding_of_caller"
-
-set :show_exceptions, false
-configure :development do
-  use BetterErrors::Middleware
-  BetterErrors.application_root = __dir__
-end
-```
 
 There is currently a bug that keeps context information from loading using Middleman.
 
